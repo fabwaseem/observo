@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Observo
 
-## Getting Started
+A feedback board where product teams collect ideas from their users and users sign in with a crypto wallet. Create a board, pick a theme, let people post requests, upvote and comment, and move each post through its status.
 
-First, run the development server:
+This repository is the web app. The API it talks to is [observo-be](https://github.com/fabwaseem/observo-be).
+
+## Features
+
+- Wallet login with Reown AppKit and ethers: sign a message, no email or password
+- Boards with a public page at `/b/<slug>` and eight themes: light, dark, retro, cyberpunk, cupcake, aqua, valentine and synthwave
+- Posts with a title, description, status (new, work in progress, shipped, cancelled), upvotes and comments
+- Owner dashboard to create and manage boards and their posts
+- Browse and vote before signing in; the API links that activity to your wallet when you connect
+- Landing page, privacy policy and terms pages
+
+## Tech stack
+
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Reown AppKit, ethers v6.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/fabwaseem/observo.git
+cd observo
+npm install
+cp .env.example .env.local    # fill in the values
+npm run dev                   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run [observo-be](https://github.com/fabwaseem/observo-be) as well and point `NEXT_PUBLIC_API_URL` at it (for example `http://localhost:3300/api/v1`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | Base URL of the Observo API |
+| `NEXT_PUBLIC_APP_URL` | Public URL of this app |
+| `NEXT_PUBLIC_REOWN_PROJECT_ID` | Project ID from the Reown (WalletConnect) dashboard |
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Deploy on Vercel or any Node host. It needs the API running somewhere reachable and a Reown project ID.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+[MIT](LICENSE)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Waseem Anjum](https://fabwaseem.com).
